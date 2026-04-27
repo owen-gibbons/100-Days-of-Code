@@ -11,12 +11,7 @@ while more_people == "yes":
     bid = input("What is your bid? ")
     auction[name] = int(bid)
     more_people = input("Are there any more bids? yes/no:\n").lower()
-maxBid = 0
-maxBidder = ""
-for person in auction:
-    if auction[person] > maxBid:
-        maxBid = auction[person]
-        maxBidder = person
-print(f"The max bid is {maxBid} from {maxBidder}")
+    max_bid = max(auction)
+print(f"The max bid is {max_bid}")
 
 
