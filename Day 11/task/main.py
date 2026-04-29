@@ -5,11 +5,18 @@ while True:
     play = input("Do you want to play a game of Blackjack? (y/n)\n")
     if play == "n":
         break
+    print("\n" * 20)
     print(logo)
     cards = [11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10]
     dealer_hand = [random.choice(cards), random.choice(cards)]
     player_hand = [random.choice(cards), random.choice(cards)]
     score = sum(player_hand)
+    if score == 21:
+        print(f"You have blackjack. You win.")
+        continue
+    if sum(dealer_hand) == 21:
+        print(f"The computer has Blackjack. You lose.")
+        continue
     while True:
         print(f"Your cards: {player_hand}, current score: {score}")
         print(f"Computer's first card: {dealer_hand[0]}")
